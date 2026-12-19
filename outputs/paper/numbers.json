@@ -1,19 +1,8 @@
 {
   "agent_behaviour": {
-    "evaluation_cohort": {
-      "cell_count": 69,
-      "conditions": [
-        "full",
-        "critic_off",
-        "repair_off"
-      ],
-      "declared_at": "2026-11-07T00:46:20+00:00",
-      "finished_cells": 0,
-      "git_sha": "4160cc3f2fd064644bf226023be581e3cb6009ff",
-      "manifest": "outputs/paper/agent_evaluation_manifest.json"
-    },
-    "reason": "the cohort is declared and no cell has finished",
-    "status": "declared_no_runs"
+    "evaluation_cohort": null,
+    "reason": "no declared paper evaluation manifest selects exact run IDs and questions",
+    "status": "missing_evidence"
   },
   "alignment": {
     "primary": {
@@ -310,7 +299,7 @@
       }
     }
   },
-  "generated_at": "2026-11-07T00:46:41.686799+00:00",
+  "generated_at": "2026-12-19T00:27:24.196049+00:00",
   "hazard": {
     "population_exposed_by_scenario": {
       "surge_1_5m": {
@@ -369,112 +358,112 @@
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.question_count",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.llm_calls",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.gis_tool_calls",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.generated_code_calls",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.successful_code_runs",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.failed_code_runs",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.error_taxonomy",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.repair_attempts",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.repair_successes",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.critic_cycles",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.critic_firings",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.revisions_requested",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.first_draft_pass_rate",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.final_draft_pass_rate",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.numbers_checked",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.numbers_traceable",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.mean_turns",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.mean_duration",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.run_to_run_noise.noise_pairs",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.run_to_run_noise.noise_final_draft_pass_differs",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.run_to_run_noise.noise_tool_credit_error_differs",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/paper/agent_evaluation_manifest.json",
       "key": "agent_behaviour.run_to_run_noise.noise_top_ten_differs",
-      "reason": "the declared cohort has no finished cell yet"
+      "reason": "no declared paper evaluation cohort; arbitrary development runs were excluded"
     },
     {
       "expected_source": "outputs/faults.json",
@@ -2079,11 +2068,6 @@
       "bytes": 31421,
       "role": "fault-injection measurements",
       "sha256": "acaff44e52bacbc01b5753e5da7a196b4e7a4e3684a766cb293aec0cd354c292"
-    },
-    "outputs/paper/agent_evaluation_manifest.json": {
-      "bytes": 22242,
-      "role": "declared agent evaluation manifest",
-      "sha256": "696119b54479fe92f28f64bb43e97ff63aae70b89eaf62fcd47a7e7f0a1e76e2"
     },
     "outputs/paper/tradeoff.csv": {
       "bytes": 1982,
