@@ -2187,3 +2187,11 @@ zero-change first-attempt success.
 **Why.** Overpass returns every way that touches the bbox, and `out center` places a way's centre on its whole extent, which can lie outside the bbox. The guard read any feature outside the bbox as a swapped south,west,north,east order. A swap asks about another place, so most of the layer lands outside, or nothing comes back. The guard now refuses a layer only when most of its features lie outside. It keeps the rest, with a provenance note naming how many lie outside, and it notes an empty answer as unchecked.
 **Did the agent recover?** Not an agent run. With the guard changed, the transfer completed with the primary snapshot unchanged.
 **Kept as a paper failure case?** Yes, by the owner's decision: a guard that was too strict.
+
+## 2026-12-18 — the Session 7 cohort cannot finish on gemini-2.5-pro: Vertex AI access is gone
+
+**What happened.** The cohort declared at `4160cc3` (69 cells) started on 2026-11-06 at 19:59 local time, under a watchdog that stops at the first cell error. Seventeen cells completed: q01, q03, q04, q05 and q06 under all three conditions, and q07 under full and critic_off. No cell raised, and every cell recorded the committed snapshot unchanged. The run stopped while q07 repair_off was running. Its log ends at 20:15:25 with no exit line, and the background task that ran it reported exit code 4 after the Claude Code session that started it ended. The meaning of that exit code is not known. On 2026-12-18 the owner reported that the project no longer has access to Vertex AI or the Gemini models, so the attempt cannot resume on the declared model.
+**Where.** `python -m src.experiments.cohort --run`, and the model backend in `src/llm_client.py` (the Vertex AI OpenAI-compatible endpoint, `google/gemini-2.5-pro`).
+**Why.** The run lived inside an interactive session, and the declared model's provider is no longer available to the project.
+**Did the agent recover?** Not an agent failure.
+**Kept as a paper failure case?** The stopped manifest (18 entries: 17 completed, q07 repair_off still marked started) and its 17 redacted transcripts are kept unchanged as attempt 1 in `outputs/paper/cohort_attempts/attempt-1-gemini-2.5-pro/`. By the restart rule in CLAUDE.md, the next declaration reruns all 69 cells on the new backend.
