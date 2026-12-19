@@ -640,5 +640,268 @@
     "noise_top_ten_differs": "of those noise pairs where both runs ranked, the share whose top-ten GEOID sets differ; a run's top-ten set is the first ten GEOIDs, in any order, of the last ranking a ranking tool returned: the ranking rows of risk_scenario or vulnerability_index, or, from compare_scenarios, the top_geoids of the row the call ranked by, which is the row a stated weighting marks with answered_by and otherwise the row the call's preset argument names, the default preset when none was given; fewer than ten when the tool returned fewer; a run ranked when that set is not empty"
   },
   "transcripts": "outputs/paper/cohort",
-  "runs": []
+  "runs": [
+    {
+      "question_id": "q01",
+      "condition": "full",
+      "run_id": "20261107T005907Z_q01_full",
+      "status": "completed",
+      "started_at": "2026-11-07T00:59:07+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T005907Z_q01_full.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T00:59:41+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q01",
+      "condition": "critic_off",
+      "run_id": "20261107T005941Z_q01_critic_off",
+      "status": "completed",
+      "started_at": "2026-11-07T00:59:41+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T005941Z_q01_critic_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:00:17+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q01",
+      "condition": "repair_off",
+      "run_id": "20261107T010017Z_q01_repair_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:00:17+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010017Z_q01_repair_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:00:52+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q03",
+      "condition": "full",
+      "run_id": "20261107T010052Z_q03_full",
+      "status": "completed",
+      "started_at": "2026-11-07T01:00:52+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010052Z_q03_full.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:01:29+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q03",
+      "condition": "critic_off",
+      "run_id": "20261107T010129Z_q03_critic_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:01:29+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010129Z_q03_critic_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:02:05+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q03",
+      "condition": "repair_off",
+      "run_id": "20261107T010205Z_q03_repair_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:02:05+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010205Z_q03_repair_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:02:43+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q04",
+      "condition": "full",
+      "run_id": "20261107T010243Z_q04_full",
+      "status": "completed",
+      "started_at": "2026-11-07T01:02:43+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010243Z_q04_full.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:05:11+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q04",
+      "condition": "critic_off",
+      "run_id": "20261107T010511Z_q04_critic_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:05:11+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010511Z_q04_critic_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:06:39+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q04",
+      "condition": "repair_off",
+      "run_id": "20261107T010639Z_q04_repair_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:06:39+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010639Z_q04_repair_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:08:20+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q05",
+      "condition": "full",
+      "run_id": "20261107T010820Z_q05_full",
+      "status": "completed",
+      "started_at": "2026-11-07T01:08:20+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010820Z_q05_full.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:09:20+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q05",
+      "condition": "critic_off",
+      "run_id": "20261107T010920Z_q05_critic_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:09:20+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T010920Z_q05_critic_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:10:07+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q05",
+      "condition": "repair_off",
+      "run_id": "20261107T011007Z_q05_repair_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:10:07+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T011007Z_q05_repair_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:11:01+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q06",
+      "condition": "full",
+      "run_id": "20261107T011101Z_q06_full",
+      "status": "completed",
+      "started_at": "2026-11-07T01:11:01+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T011101Z_q06_full.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:11:58+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q06",
+      "condition": "critic_off",
+      "run_id": "20261107T011158Z_q06_critic_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:11:58+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T011158Z_q06_critic_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:12:54+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q06",
+      "condition": "repair_off",
+      "run_id": "20261107T011254Z_q06_repair_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:12:54+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T011254Z_q06_repair_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:14:01+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q07",
+      "condition": "full",
+      "run_id": "20261107T011401Z_q07_full",
+      "status": "completed",
+      "started_at": "2026-11-07T01:14:01+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T011401Z_q07_full.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:14:39+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q07",
+      "condition": "critic_off",
+      "run_id": "20261107T011439Z_q07_critic_off",
+      "status": "completed",
+      "started_at": "2026-11-07T01:14:39+00:00",
+      "stop_reason": "final_answer",
+      "transcript": "outputs/paper/cohort/run_20261107T011439Z_q07_critic_off.json",
+      "redacted": {
+        "PROJECT_ID": 1
+      },
+      "snapshot_copy": true,
+      "finished_at": "2026-11-07T01:15:16+00:00",
+      "primary_snapshot_unchanged": true
+    },
+    {
+      "question_id": "q07",
+      "condition": "repair_off",
+      "run_id": "20261107T011516Z_q07_repair_off",
+      "status": "started",
+      "started_at": "2026-11-07T01:15:16+00:00"
+    }
+  ]
 }
