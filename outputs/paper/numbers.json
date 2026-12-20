@@ -7,9 +7,9 @@
         "critic_off",
         "repair_off"
       ],
-      "declared_at": "2026-12-20T00:19:50+00:00",
+      "declared_at": "2026-12-20T00:23:30+00:00",
       "finished_cells": 0,
-      "git_sha": "c7a9293755a6589312948188725bf31ae7786f09",
+      "git_sha": "6988d907bea86bbc72cac366842de38accc565c1",
       "manifest": "outputs/paper/agent_evaluation_manifest.json"
     },
     "reason": "the cohort is declared and no cell has finished",
@@ -310,7 +310,7 @@
       }
     }
   },
-  "generated_at": "2026-12-20T00:19:55.036893+00:00",
+  "generated_at": "2026-12-20T00:23:33.154626+00:00",
   "hazard": {
     "population_exposed_by_scenario": {
       "surge_1_5m": {
@@ -2083,7 +2083,7 @@
     "outputs/paper/agent_evaluation_manifest.json": {
       "bytes": 22156,
       "role": "declared agent evaluation manifest",
-      "sha256": "c0edd4f60082dcd4369b9f1423aa1b612f5ecb0a29f732ad73cab23694502b42"
+      "sha256": "c5fa897d730194b2c5f1586ab7bb9c844f91fd177f8fdb55757fd426e06e8075"
     },
     "outputs/paper/tradeoff.csv": {
       "bytes": 1982,
