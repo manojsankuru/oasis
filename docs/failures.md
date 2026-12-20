@@ -2195,3 +2195,14 @@ zero-change first-attempt success.
 **Why.** The run lived inside an interactive session, and the declared model's provider is no longer available to the project.
 **Did the agent recover?** Not an agent failure.
 **Kept as a paper failure case?** The stopped manifest (18 entries: 17 completed, q07 repair_off still marked started) and its 17 redacted transcripts are kept unchanged as attempt 1 in `outputs/paper/cohort_attempts/attempt-1-gemini-2.5-pro/`. By the restart rule in CLAUDE.md, the next declaration reruns all 69 cells on the new backend.
+
+## 2026-12-19 — the Bedrock pilot: the ordering gate misfired on two questions that rank nothing, and one average covered half the tracts
+
+**What happened.** Three pilot questions ran on DeepSeek V3.2 through bedrock-mantle, at temperature 0, outside the cohort. All 33 model calls returned HTTP 200. Three things went wrong in the runs.
+1. The frozen ordering gate fired on two questions that ask for no priority order. One asked how much larger the average flooded share is at 5 m than at 1.5 m. The other asked for a Spearman rank correlation. The gate matched "top 50 most exposed tracts" and "Spearman rank correlation". The correlation run recovered after one revision. The flooding run used both revisions and stopped at the revision limit with the gate still firing. Its drafts then matched on their own denials, such as "this is NOT a priority ordering question", and two final answers talk about "the validation system" instead of only answering.
+2. The flooding answer gives a ratio of 1.77, from the means 0.509 and 0.900. Those are means over the 50 tracts that `hazard_exposure` listed, not over the county. Over all 99 tracts the means are 0.3339 and 0.7713, a ratio of 2.31. The model copied the listed values into its code instead of reading the layer. The critic traced every number, so it had nothing to report.
+3. Every one of the 27 tool-call turns ended its text with a stray `<｜DSML｜function_calls`. The tool calls themselves parsed. `llm_client` now takes the marker off a turn whose call was parsed, and keeps it on a turn with no parsed call.
+**Where.** `ORDERING_LANGUAGE` in `src/critic.py`; the `hazard_exposure` ranking, capped at 50 rows; the Bedrock branch in `src/llm_client.py`.
+**Why.** The gate reads words, and "rank" and "top 50" are also statistics words. The critic checks that a number came from a tool, not that it covers the population the question names.
+**Did the agent recover?** The correlation run did, and its value (0.1405 over 98 tracts) matches an independent computation. The flooding run did not.
+**Kept as a paper failure case?** Not decided. The gate is frozen, so its wording is unchanged.
