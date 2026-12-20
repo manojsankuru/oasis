@@ -28,6 +28,13 @@ that happens to hold a `projects/` folder is never read as a project."""
 
 PROJECT_PLACEHOLDER = "PROJECT_ID"
 
+ACCOUNT_ARN = re.compile(r"arn:aws[a-z-]*:[a-z0-9-]*:[a-z0-9-]*:\d{12}:[^\s\"',;)]+")
+"""An AWS resource name that carries an account id, as an access refusal quotes it.
+
+A bare 12-digit number is left alone, because a block-group GEOID is one."""
+
+ARN_PLACEHOLDER = "AWS_ARN"
+
 SECRET_SETTINGS: dict[str, str] = {
     "GOOGLE_CLOUD_PROJECT": PROJECT_PLACEHOLDER,
     "CENSUS_API_KEY": "CENSUS_API_KEY",
@@ -69,6 +76,11 @@ def project_ids(payload: Any) -> set[str]:
     }
 
 
+def account_arns(payload: Any) -> set[str]:
+    """Every AWS resource name in the payload that carries an account id."""
+    return {found for text in strings(payload) for found in ACCOUNT_ARN.findall(text)}
+
+
 def secrets_from(environ: Mapping[str, str]) -> dict[str, str]:
     """The secret values the environment holds, mapped to the placeholder for each."""
     found: dict[str, str] = {}
@@ -82,6 +94,7 @@ def secrets_from(environ: Mapping[str, str]) -> dict[str, str]:
 def redact(payload: Any, secrets: Mapping[str, str] | None = None) -> Redaction:
     """The payload with every project id and every named secret replaced, everywhere."""
     replacements = {identifier: PROJECT_PLACEHOLDER for identifier in project_ids(payload)}
+    replacements.update({name: ARN_PLACEHOLDER for name in account_arns(payload)})
     replacements.update(secrets or {})
     ordered = sorted(replacements.items(), key=lambda item: -len(item[0]))
     counts: dict[str, int] = {}
@@ -111,6 +124,8 @@ def leaks(payload: Any, secrets: Mapping[str, str] | None = None) -> list[str]:
     found: set[str] = set()
     if project_ids(payload):
         found.add(f"{PROJECT_PLACEHOLDER} (a projects/<id>/ segment)")
+    if account_arns(payload):
+        found.add(f"{ARN_PLACEHOLDER} (an AWS account id)")
     texts = list(strings(payload))
     for value, placeholder in (secrets or {}).items():
         if any(value in text for text in texts):
@@ -169,6 +184,12 @@ def _synthetic_checks() -> list[tuple[str, bool]]:
     }}]}
     untouched = redact(plain, secrets)
     bare = redact({"url": f"https://us-central1-aiplatform.googleapis.com/v1/projects/{FAKE_PROJECT}"}, {})
+    refusal = (
+        "User: arn:aws:iam::123456789012:user/someone is not authorized to perform: bedrock-mantle:CreateInference "
+        "on resource: arn:aws:bedrock-mantle:us-east-1:123456789012:project/default, block group 990010046091"
+    )
+    refused = redact(refusal, {})
+    print(f"  an AWS refusal redacted: {refused.payload}")
     print(f"  replaced in the synthetic transcript: {result.replaced}")
     print(f"  leaks before redaction: {leaks(original, secrets)}; after: {leaks(cleaned, secrets)}")
 
@@ -197,6 +218,12 @@ def _synthetic_checks() -> list[tuple[str, bool]]:
          untouched.payload == plain and untouched.replaced == {}),
         ("a Vertex URL that ends at the project id is still redacted",
          FAKE_PROJECT not in bare.payload["url"] and bare.replaced == {PROJECT_PLACEHOLDER: 1}),
+        ("an AWS refusal loses its account id and keeps its reason, and a block-group GEOID stays",
+         "123456789012" not in refused.payload and refused.replaced == {ARN_PLACEHOLDER: 2}
+         and "not authorized to perform: bedrock-mantle:CreateInference" in refused.payload
+         and refused.payload.endswith("block group 990010046091")),
+        ("an AWS account id that was not redacted is reported",
+         leaks(refusal, {}) == [f"{ARN_PLACEHOLDER} (an AWS account id)"] and leaks(refused.payload, {}) == []),
         ("an unredacted transcript is reported by placeholder, never by value",
          leaks(original, secrets) == ["CENSUS_API_KEY", f"{PROJECT_PLACEHOLDER} (a projects/<id>/ segment)"]
          and not any(FAKE_PROJECT in item or FAKE_KEY in item for item in leaks(original, secrets))),
