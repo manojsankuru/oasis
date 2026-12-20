@@ -143,9 +143,23 @@ GOOGLE_CLOUD_PROJECT = _setting("GOOGLE_CLOUD_PROJECT")
 GOOGLE_CLOUD_LOCATION = _setting("GOOGLE_CLOUD_LOCATION") or "us-central1"
 GEMINI_MODEL = _setting("GEMINI_MODEL")
 
-PROVIDER = "vertex" if GOOGLE_CLOUD_PROJECT else "openai"
+BEDROCK_MODEL = _setting("BEDROCK_MODEL")
+BEDROCK_REGION = _setting("BEDROCK_REGION") or "us-east-1"
+BEDROCK_TOKEN_LIFETIME_S = 3600
+"""Setting BEDROCK_MODEL selects Bedrock, ahead of a leftover GOOGLE_CLOUD_PROJECT.
 
-if PROVIDER == "vertex":
+There is no key setting: `llm_client` signs a token from the AWS CLI login for each
+client it makes. The endpoint is bedrock-mantle because this account's quota on
+bedrock-runtime is 0."""
+
+PROVIDER = "bedrock" if BEDROCK_MODEL else "vertex" if GOOGLE_CLOUD_PROJECT else "openai"
+
+if PROVIDER == "bedrock":
+    API_BASE_URL = f"https://bedrock-mantle.{BEDROCK_REGION}.api.aws/v1"
+    MODEL = BEDROCK_MODEL
+    API_KEY = ""
+    ENDPOINT_SOURCE = "BEDROCK_MODEL (Amazon Bedrock bedrock-mantle endpoint)"
+elif PROVIDER == "vertex":
     API_BASE_URL = (
         f"https://{GOOGLE_CLOUD_LOCATION}-aiplatform.googleapis.com/v1beta1"
         f"/projects/{GOOGLE_CLOUD_PROJECT}/locations/{GOOGLE_CLOUD_LOCATION}/endpoints/openapi"
@@ -164,11 +178,13 @@ else:
     API_KEY = CLEMSON_API_KEY
     ENDPOINT_SOURCE = "OPENAI_PROXY_URL" if OPENAI_PROXY_URL else "CLEMSON_API_BASE_URL"
 
-SUPPORTS_MODEL_LISTING = PROVIDER == "openai"
+SUPPORTS_MODEL_LISTING = PROVIDER != "vertex"
 
 
 def missing_settings() -> list[str]:
     missing: list[str] = []
+    if PROVIDER == "bedrock":
+        return missing
     if PROVIDER == "vertex":
         if not GEMINI_MODEL:
             missing.append("GEMINI_MODEL")
