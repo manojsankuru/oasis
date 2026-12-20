@@ -2206,3 +2206,11 @@ zero-change first-attempt success.
 **Why.** The gate reads words, and "rank" and "top 50" are also statistics words. The critic checks that a number came from a tool, not that it covers the population the question names.
 **Did the agent recover?** The correlation run did, and its value (0.1405 over 98 tracts) matches an independent computation. The flooding run did not.
 **Kept as a paper failure case?** Not decided. The gate is frozen, so its wording is unchanged.
+
+## 2026-12-19 — cohort attempt 2 ended after one cell, because its launcher gave it a console window
+
+**What happened.** The cohort declared at `c7a9293` on DeepSeek V3.2 started at 19:20:04 local time, outside any interactive session. q01 full completed. The process ended at about 19:22:34, while q01 critic_off was running, with exit code 3221225786 (0xC000013A). No cell raised, and the committed snapshot was unchanged after the finished cell.
+**Where.** The launch script in `logs/`, which is not part of the declared code. Nothing under `src/` was involved.
+**Why.** Windows uses that exit code for a program ended by Ctrl+C or by its console window closing. The launcher had no console of its own, so Windows opened a visible one for the cohort process. What closed it is not known. The launcher now starts the process with no window.
+**Did the agent recover?** Not an agent failure.
+**Kept as a paper failure case?** Not decided. The stopped manifest (q01 full completed, q01 critic_off still marked started) and its one transcript are kept unchanged in `outputs/paper/cohort_attempts/attempt-2-deepseek-v3.2/`. By the restart rule, a new declaration reruns all 69 cells.
