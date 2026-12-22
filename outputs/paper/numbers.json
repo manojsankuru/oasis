@@ -1,5 +1,692 @@
 {
   "agent_behaviour": {
+    "conditions": {
+      "critic_off": {
+        "critic_cycles": {
+          "derivation": "critic_report steps logged",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "critic passes",
+          "value": 0
+        },
+        "critic_firings": {
+          "derivation": "critic_report steps that did not pass",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "critic passes",
+          "value": 0
+        },
+        "error_taxonomy": {
+          "derivation": "failed code runs counted by error_type",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs by error type",
+          "value": {
+            "DataSourceError": 7,
+            "GeometryInOutput": 8,
+            "ModuleNotFoundError": 2
+          }
+        },
+        "failed_code_runs": {
+          "derivation": "run_spatial_code results with a nonzero exit_code",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 17
+        },
+        "final_draft_pass_rate": {
+          "derivation": "share of completed runs whose final answer is not empty and passes the declared critic, re-run offline on every logged step",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 6,
+            "of": 23,
+            "rate": 0.26087
+          }
+        },
+        "first_draft_pass_rate": {
+          "derivation": "share of completed runs whose first answer draft is not empty and passes the declared critic, re-run offline on the steps logged before that draft",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 6,
+            "of": 23,
+            "rate": 0.26087
+          }
+        },
+        "generated_code_calls": {
+          "derivation": "run_spatial_code results logged, refusals included",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code calls",
+          "value": 37
+        },
+        "gis_tool_calls": {
+          "derivation": "sum of totals.gis_tool_calls, every tool call the loop executed",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "tool calls",
+          "value": 181
+        },
+        "harness_errors": {
+          "derivation": "cells whose run raised instead of finishing, recorded and never retried",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "cells",
+          "value": 0
+        },
+        "llm_calls": {
+          "derivation": "sum of totals.llm_calls over the condition's completed runs",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "model calls",
+          "value": 202
+        },
+        "mean_duration": {
+          "derivation": "mean totals.duration_seconds per completed run",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "seconds per run",
+          "value": 82.197826
+        },
+        "mean_turns": {
+          "derivation": "mean totals.llm_calls per completed run",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "model calls per run",
+          "value": 8.782609
+        },
+        "numbers_checked": {
+          "derivation": "numbers the declared critic checked in the final answers",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numbers",
+          "value": 615
+        },
+        "numbers_traceable": {
+          "derivation": "of those, the numbers that traced to a logged tool result",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numbers",
+          "value": 604
+        },
+        "numerals_masked_by_reason": {
+          "derivation": "numerals the masks removed from the final answers, by mask",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numerals by mask",
+          "value": {
+            "a URL": 5,
+            "a list marker": 137,
+            "a name carrying a digit": 19,
+            "a name in backticks": 3,
+            "an identifier of ten digits or more": 167
+          }
+        },
+        "numerals_seen": {
+          "derivation": "numerals in the final answers, checked or masked",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numerals",
+          "value": 946
+        },
+        "question_count": {
+          "derivation": "questions with a finished run in the condition",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "questions",
+          "value": 23
+        },
+        "repair_attempts": {
+          "derivation": "code runs that follow a failed code run in the same run",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 17
+        },
+        "repair_successes": {
+          "derivation": "code sessions whose first run failed and a later run succeeded; a session ends at a success",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code sessions",
+          "value": 10
+        },
+        "revisions_requested": {
+          "derivation": "revision_request steps logged",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "revision requests",
+          "value": 0
+        },
+        "stop_reasons": {
+          "derivation": "completed runs counted by stop_reason",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "runs by stop reason",
+          "value": {
+            "final_answer": 21,
+            "max_iterations": 2
+          }
+        },
+        "successful_code_runs": {
+          "derivation": "run_spatial_code results with exit_code 0",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 20
+        },
+        "tool_credit_errors": {
+          "derivation": "completed runs whose final answer names a tool, in backticks or as 'name tool', that the run never called",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 0,
+            "of": 23,
+            "rate": 0.0
+          }
+        },
+        "validate_answer_calls": {
+          "derivation": "validate_answer calls the model made, refusals included",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "tool calls",
+          "value": 22
+        },
+        "weights_before_ranking_rate": {
+          "derivation": "of completed runs whose final answer states a nonzero weight a ranking tool reported, in a sentence that names that weight's indicator or component, and names a GEOID that tool ranked, the share where the first such weight comes before the first such GEOID",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 1,
+            "of": 2,
+            "rate": 0.5
+          }
+        },
+        "who_loses_gate_pass_rate": {
+          "derivation": "of the same runs, the share whose final answer is not empty and draws no 'does not say who loses' finding from the declared critic",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 7,
+            "of": 10,
+            "rate": 0.7
+          }
+        },
+        "who_loses_named_displaced_unit_rate": {
+          "derivation": "of completed runs that called compare_scenarios, the share whose final answer names at least one GEOID a compare_scenarios result listed in displaced_geoids",
+          "selector": "$.runs[condition=critic_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 7,
+            "of": 10,
+            "rate": 0.7
+          }
+        }
+      },
+      "full": {
+        "critic_cycles": {
+          "derivation": "critic_report steps logged",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "critic passes",
+          "value": 23
+        },
+        "critic_firings": {
+          "derivation": "critic_report steps that did not pass",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "critic passes",
+          "value": 6
+        },
+        "error_taxonomy": {
+          "derivation": "failed code runs counted by error_type",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs by error type",
+          "value": {
+            "DataSourceError": 6,
+            "GeometryInOutput": 9,
+            "ModuleNotFoundError": 2
+          }
+        },
+        "failed_code_runs": {
+          "derivation": "run_spatial_code results with a nonzero exit_code",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 17
+        },
+        "final_draft_pass_rate": {
+          "derivation": "share of completed runs whose final answer is not empty and passes the declared critic, re-run offline on every logged step",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 17,
+            "of": 23,
+            "rate": 0.73913
+          }
+        },
+        "first_draft_pass_rate": {
+          "derivation": "share of completed runs whose first answer draft is not empty and passes the declared critic, re-run offline on the steps logged before that draft",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 14,
+            "of": 23,
+            "rate": 0.608696
+          }
+        },
+        "generated_code_calls": {
+          "derivation": "run_spatial_code results logged, refusals included",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code calls",
+          "value": 46
+        },
+        "gis_tool_calls": {
+          "derivation": "sum of totals.gis_tool_calls, every tool call the loop executed",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "tool calls",
+          "value": 204
+        },
+        "harness_errors": {
+          "derivation": "cells whose run raised instead of finishing, recorded and never retried",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "cells",
+          "value": 0
+        },
+        "llm_calls": {
+          "derivation": "sum of totals.llm_calls over the condition's completed runs",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "model calls",
+          "value": 227
+        },
+        "mean_duration": {
+          "derivation": "mean totals.duration_seconds per completed run",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "seconds per run",
+          "value": 103.657391
+        },
+        "mean_turns": {
+          "derivation": "mean totals.llm_calls per completed run",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "model calls per run",
+          "value": 9.869565
+        },
+        "numbers_checked": {
+          "derivation": "numbers the declared critic checked in the final answers",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numbers",
+          "value": 483
+        },
+        "numbers_traceable": {
+          "derivation": "of those, the numbers that traced to a logged tool result",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numbers",
+          "value": 483
+        },
+        "numerals_masked_by_reason": {
+          "derivation": "numerals the masks removed from the final answers, by mask",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numerals by mask",
+          "value": {
+            "a URL": 6,
+            "a list marker": 95,
+            "a name carrying a digit": 11,
+            "a name in backticks": 1,
+            "an identifier of ten digits or more": 157
+          }
+        },
+        "numerals_seen": {
+          "derivation": "numerals in the final answers, checked or masked",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numerals",
+          "value": 753
+        },
+        "question_count": {
+          "derivation": "questions with a finished run in the condition",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "questions",
+          "value": 23
+        },
+        "repair_attempts": {
+          "derivation": "code runs that follow a failed code run in the same run",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 17
+        },
+        "repair_successes": {
+          "derivation": "code sessions whose first run failed and a later run succeeded; a session ends at a success",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code sessions",
+          "value": 11
+        },
+        "revisions_requested": {
+          "derivation": "revision_request steps logged",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "revision requests",
+          "value": 6
+        },
+        "stop_reasons": {
+          "derivation": "completed runs counted by stop_reason",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "runs by stop reason",
+          "value": {
+            "final_answer": 17,
+            "max_iterations": 6
+          }
+        },
+        "successful_code_runs": {
+          "derivation": "run_spatial_code results with exit_code 0",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 29
+        },
+        "tool_credit_errors": {
+          "derivation": "completed runs whose final answer names a tool, in backticks or as 'name tool', that the run never called",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 0,
+            "of": 23,
+            "rate": 0.0
+          }
+        },
+        "validate_answer_calls": {
+          "derivation": "validate_answer calls the model made, refusals included",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "tool calls",
+          "value": 31
+        },
+        "weights_before_ranking_rate": {
+          "derivation": "of completed runs whose final answer states a nonzero weight a ranking tool reported, in a sentence that names that weight's indicator or component, and names a GEOID that tool ranked, the share where the first such weight comes before the first such GEOID",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 1,
+            "of": 3,
+            "rate": 0.333333
+          }
+        },
+        "who_loses_gate_pass_rate": {
+          "derivation": "of the same runs, the share whose final answer is not empty and draws no 'does not say who loses' finding from the declared critic",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 10,
+            "of": 13,
+            "rate": 0.769231
+          }
+        },
+        "who_loses_named_displaced_unit_rate": {
+          "derivation": "of completed runs that called compare_scenarios, the share whose final answer names at least one GEOID a compare_scenarios result listed in displaced_geoids",
+          "selector": "$.runs[condition=full]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 10,
+            "of": 13,
+            "rate": 0.769231
+          }
+        }
+      },
+      "repair_off": {
+        "critic_cycles": {
+          "derivation": "critic_report steps logged",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "critic passes",
+          "value": 26
+        },
+        "critic_firings": {
+          "derivation": "critic_report steps that did not pass",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "critic passes",
+          "value": 8
+        },
+        "error_taxonomy": {
+          "derivation": "failed code runs counted by error_type",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs by error type",
+          "value": {
+            "DataSourceError": 7,
+            "GeometryInOutput": 1,
+            "ModuleNotFoundError": 1
+          }
+        },
+        "failed_code_runs": {
+          "derivation": "run_spatial_code results with a nonzero exit_code",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 9
+        },
+        "final_draft_pass_rate": {
+          "derivation": "share of completed runs whose final answer is not empty and passes the declared critic, re-run offline on every logged step",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 18,
+            "of": 23,
+            "rate": 0.782609
+          }
+        },
+        "first_draft_pass_rate": {
+          "derivation": "share of completed runs whose first answer draft is not empty and passes the declared critic, re-run offline on the steps logged before that draft",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 16,
+            "of": 23,
+            "rate": 0.695652
+          }
+        },
+        "generated_code_calls": {
+          "derivation": "run_spatial_code results logged, refusals included",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code calls",
+          "value": 37
+        },
+        "gis_tool_calls": {
+          "derivation": "sum of totals.gis_tool_calls, every tool call the loop executed",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "tool calls",
+          "value": 210
+        },
+        "harness_errors": {
+          "derivation": "cells whose run raised instead of finishing, recorded and never retried",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "cells",
+          "value": 0
+        },
+        "llm_calls": {
+          "derivation": "sum of totals.llm_calls over the condition's completed runs",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "model calls",
+          "value": 236
+        },
+        "mean_duration": {
+          "derivation": "mean totals.duration_seconds per completed run",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "seconds per run",
+          "value": 93.914783
+        },
+        "mean_turns": {
+          "derivation": "mean totals.llm_calls per completed run",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "model calls per run",
+          "value": 10.26087
+        },
+        "numbers_checked": {
+          "derivation": "numbers the declared critic checked in the final answers",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numbers",
+          "value": 565
+        },
+        "numbers_traceable": {
+          "derivation": "of those, the numbers that traced to a logged tool result",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numbers",
+          "value": 565
+        },
+        "numerals_masked_by_reason": {
+          "derivation": "numerals the masks removed from the final answers, by mask",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numerals by mask",
+          "value": {
+            "a URL": 7,
+            "a list marker": 128,
+            "a name carrying a digit": 6,
+            "a name in backticks": 4,
+            "an identifier of ten digits or more": 233
+          }
+        },
+        "numerals_seen": {
+          "derivation": "numerals in the final answers, checked or masked",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "numerals",
+          "value": 943
+        },
+        "question_count": {
+          "derivation": "questions with a finished run in the condition",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "questions",
+          "value": 23
+        },
+        "repair_attempts": {
+          "derivation": "code runs that follow a failed code run in the same run",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 0
+        },
+        "repair_successes": {
+          "derivation": "code sessions whose first run failed and a later run succeeded; a session ends at a success",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code sessions",
+          "value": 0
+        },
+        "revisions_requested": {
+          "derivation": "revision_request steps logged",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "revision requests",
+          "value": 7
+        },
+        "stop_reasons": {
+          "derivation": "completed runs counted by stop_reason",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "runs by stop reason",
+          "value": {
+            "final_answer": 18,
+            "max_iterations": 4,
+            "revision_limit": 1
+          }
+        },
+        "successful_code_runs": {
+          "derivation": "run_spatial_code results with exit_code 0",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "code runs",
+          "value": 4
+        },
+        "tool_credit_errors": {
+          "derivation": "completed runs whose final answer names a tool, in backticks or as 'name tool', that the run never called",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 0,
+            "of": 23,
+            "rate": 0.0
+          }
+        },
+        "validate_answer_calls": {
+          "derivation": "validate_answer calls the model made, refusals included",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "tool calls",
+          "value": 34
+        },
+        "weights_before_ranking_rate": {
+          "derivation": "of completed runs whose final answer states a nonzero weight a ranking tool reported, in a sentence that names that weight's indicator or component, and names a GEOID that tool ranked, the share where the first such weight comes before the first such GEOID",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 2,
+            "of": 5,
+            "rate": 0.4
+          }
+        },
+        "who_loses_gate_pass_rate": {
+          "derivation": "of the same runs, the share whose final answer is not empty and draws no 'does not say who loses' finding from the declared critic",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 10,
+            "of": 13,
+            "rate": 0.769231
+          }
+        },
+        "who_loses_named_displaced_unit_rate": {
+          "derivation": "of completed runs that called compare_scenarios, the share whose final answer names at least one GEOID a compare_scenarios result listed in displaced_geoids",
+          "selector": "$.runs[condition=repair_off]",
+          "source": "outputs/paper/agent_evaluation_manifest.json",
+          "unit": "share of runs",
+          "value": {
+            "count": 10,
+            "of": 13,
+            "rate": 0.769231
+          }
+        }
+      }
+    },
     "evaluation_cohort": {
       "cell_count": 69,
       "conditions": [
@@ -8,12 +695,57 @@
         "repair_off"
       ],
       "declared_at": "2026-12-20T00:23:30+00:00",
-      "finished_cells": 0,
+      "finished_cells": 69,
       "git_sha": "6988d907bea86bbc72cac366842de38accc565c1",
       "manifest": "outputs/paper/agent_evaluation_manifest.json"
     },
-    "reason": "the cohort is declared and no cell has finished",
-    "status": "declared_no_runs"
+    "run_to_run_noise": {
+      "noise_final_draft_pass_differs": {
+        "derivation": "of those noise pairs, the share whose two runs differ in final_draft_passed",
+        "selector": "$.runs[condition in (full, repair_off)]",
+        "source": "outputs/paper/agent_evaluation_manifest.json",
+        "unit": "share of pairs",
+        "value": {
+          "count": 1,
+          "of": 13,
+          "rate": 0.076923
+        }
+      },
+      "noise_pairs": {
+        "derivation": "of the questions whose full and repair_off runs both completed, those where neither run logged a failed code run, so repair_off never refused and the two runs had the same loop; the two transfer questions are included, though each of their cells acquires its data live",
+        "selector": "$.runs[condition in (full, repair_off)]",
+        "source": "outputs/paper/agent_evaluation_manifest.json",
+        "unit": "question pairs",
+        "value": {
+          "count": 13,
+          "of": 23,
+          "rate": 0.565217
+        }
+      },
+      "noise_tool_credit_error_differs": {
+        "derivation": "of those noise pairs, the share whose two runs differ in whether the final answer makes a tool-credit error",
+        "selector": "$.runs[condition in (full, repair_off)]",
+        "source": "outputs/paper/agent_evaluation_manifest.json",
+        "unit": "share of pairs",
+        "value": {
+          "count": 0,
+          "of": 13,
+          "rate": 0.0
+        }
+      },
+      "noise_top_ten_differs": {
+        "derivation": "of those noise pairs where both runs ranked, the share whose top-ten GEOID sets differ; a run's top-ten set is the first ten GEOIDs, in any order, of the last ranking a ranking tool returned: the ranking rows of risk_scenario or vulnerability_index, or, from compare_scenarios, the top_geoids of the row the call ranked by, which is the row a stated weighting marks with answered_by and otherwise the row the call's preset argument names, the default preset when none was given; fewer than ten when the tool returned fewer; a run ranked when that set is not empty",
+        "selector": "$.runs[condition in (full, repair_off)]",
+        "source": "outputs/paper/agent_evaluation_manifest.json",
+        "unit": "share of pairs",
+        "value": {
+          "count": 3,
+          "of": 10,
+          "rate": 0.3
+        }
+      }
+    },
+    "status": "complete"
   },
   "alignment": {
     "primary": {
@@ -310,7 +1042,7 @@
       }
     }
   },
-  "generated_at": "2026-12-20T00:23:33.154626+00:00",
+  "generated_at": "2026-12-22T01:43:48.453461+00:00",
   "hazard": {
     "population_exposed_by_scenario": {
       "surge_1_5m": {
@@ -366,116 +1098,6 @@
     }
   },
   "missing_evidence": [
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.question_count",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.llm_calls",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.gis_tool_calls",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.generated_code_calls",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.successful_code_runs",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.failed_code_runs",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.error_taxonomy",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.repair_attempts",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.repair_successes",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.critic_cycles",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.critic_firings",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.revisions_requested",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.first_draft_pass_rate",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.final_draft_pass_rate",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.numbers_checked",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.numbers_traceable",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.mean_turns",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.mean_duration",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.run_to_run_noise.noise_pairs",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.run_to_run_noise.noise_final_draft_pass_differs",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.run_to_run_noise.noise_tool_credit_error_differs",
-      "reason": "the declared cohort has no finished cell yet"
-    },
-    {
-      "expected_source": "outputs/paper/agent_evaluation_manifest.json",
-      "key": "agent_behaviour.run_to_run_noise.noise_top_ten_differs",
-      "reason": "the declared cohort has no finished cell yet"
-    },
     {
       "expected_source": "outputs/faults.json",
       "key": "robustness.live_rows",
@@ -2081,9 +2703,354 @@
       "sha256": "acaff44e52bacbc01b5753e5da7a196b4e7a4e3684a766cb293aec0cd354c292"
     },
     "outputs/paper/agent_evaluation_manifest.json": {
-      "bytes": 22156,
+      "bytes": 54086,
       "role": "declared agent evaluation manifest",
-      "sha256": "c5fa897d730194b2c5f1586ab7bb9c844f91fd177f8fdb55757fd426e06e8075"
+      "sha256": "01b69cc1e978d47fb8781634da48eb2c3ba77b15d828355a409401b3758d3da7"
+    },
+    "outputs/paper/cohort/run_20261220T002336Z_q01_full.json": {
+      "bytes": 77160,
+      "role": "cohort transcript 20261220T002336Z_q01_full",
+      "sha256": "fc13baa2e587a5024f3ad7c742a228d2b746909bbfc61155fbcda52fbaa2f3b8"
+    },
+    "outputs/paper/cohort/run_20261220T002434Z_q01_critic_off.json": {
+      "bytes": 65735,
+      "role": "cohort transcript 20261220T002434Z_q01_critic_off",
+      "sha256": "c1d7aef6a455b10d9e4d378d7e39fd95007a1eba69cfe1d833d8a8be5266a66e"
+    },
+    "outputs/paper/cohort/run_20261220T002527Z_q01_repair_off.json": {
+      "bytes": 98070,
+      "role": "cohort transcript 20261220T002527Z_q01_repair_off",
+      "sha256": "5a8143a0efc87b17ff75d809640b2dba765dc0ea72afa7e4f28e1130a0d03793"
+    },
+    "outputs/paper/cohort/run_20261220T002710Z_q03_full.json": {
+      "bytes": 117496,
+      "role": "cohort transcript 20261220T002710Z_q03_full",
+      "sha256": "291502dc0bde384f8bd8fae8951ebe65cac61b367c09235e44b6e676333b71b3"
+    },
+    "outputs/paper/cohort/run_20261220T002856Z_q03_critic_off.json": {
+      "bytes": 109625,
+      "role": "cohort transcript 20261220T002856Z_q03_critic_off",
+      "sha256": "9685d3f9008ee9feed0f1fc4e66b68af9feb2c8d790622abac21595f83432c1c"
+    },
+    "outputs/paper/cohort/run_20261220T002957Z_q03_repair_off.json": {
+      "bytes": 97286,
+      "role": "cohort transcript 20261220T002957Z_q03_repair_off",
+      "sha256": "4ef61abf93b4593e5eb544928ccee18dfbbcbfe98bd6ea0b48614279f40e1d32"
+    },
+    "outputs/paper/cohort/run_20261220T003109Z_q04_full.json": {
+      "bytes": 74448,
+      "role": "cohort transcript 20261220T003109Z_q04_full",
+      "sha256": "ff69fa16a4ddf1b394921100626e212de263bc7c2e9fe82bff3a1d474ae3bd5a"
+    },
+    "outputs/paper/cohort/run_20261220T003235Z_q04_critic_off.json": {
+      "bytes": 95036,
+      "role": "cohort transcript 20261220T003235Z_q04_critic_off",
+      "sha256": "77f070d9ca79b80ae0ca0161328250146622c40c02862314acf1e8df44ea0b06"
+    },
+    "outputs/paper/cohort/run_20261220T003321Z_q04_repair_off.json": {
+      "bytes": 78384,
+      "role": "cohort transcript 20261220T003321Z_q04_repair_off",
+      "sha256": "eec2c765aefd9458a49a681a5d17480cdcf1d78295cf774d62cc757481cb9985"
+    },
+    "outputs/paper/cohort/run_20261220T003438Z_q05_full.json": {
+      "bytes": 85783,
+      "role": "cohort transcript 20261220T003438Z_q05_full",
+      "sha256": "d1e8163a5a661711ea3951d8e59d354f82468251c843f533710af25b98f31e85"
+    },
+    "outputs/paper/cohort/run_20261220T003540Z_q05_critic_off.json": {
+      "bytes": 76290,
+      "role": "cohort transcript 20261220T003540Z_q05_critic_off",
+      "sha256": "33b3bf3da014763e6f50577d20e505ac300452a97c30916b8b7bcb131da56a2d"
+    },
+    "outputs/paper/cohort/run_20261220T003647Z_q05_repair_off.json": {
+      "bytes": 78812,
+      "role": "cohort transcript 20261220T003647Z_q05_repair_off",
+      "sha256": "9310e22c0196a4cbe95fb7979cf9dc4d65cac190bb637ac7540023481ab46852"
+    },
+    "outputs/paper/cohort/run_20261220T003740Z_q06_full.json": {
+      "bytes": 100054,
+      "role": "cohort transcript 20261220T003740Z_q06_full",
+      "sha256": "1a9c1fa698a79e5425f4ee54ae95da0994e7c4aa37f6e00bd5c224deac9fb1c3"
+    },
+    "outputs/paper/cohort/run_20261220T003906Z_q06_critic_off.json": {
+      "bytes": 77334,
+      "role": "cohort transcript 20261220T003906Z_q06_critic_off",
+      "sha256": "4e13921de9b8943c8f8b9d3b7e3a4070589af519b7d7c88ce37c30a674af5f46"
+    },
+    "outputs/paper/cohort/run_20261220T004007Z_q06_repair_off.json": {
+      "bytes": 92960,
+      "role": "cohort transcript 20261220T004007Z_q06_repair_off",
+      "sha256": "6e2c59b74f5c59f286d2b45730cc4bab0b1cfbb39a2a22063b7cce8dec24573b"
+    },
+    "outputs/paper/cohort/run_20261220T004119Z_q07_full.json": {
+      "bytes": 93261,
+      "role": "cohort transcript 20261220T004119Z_q07_full",
+      "sha256": "bac0805494f3a1d7114db30941ebe5a943ef762a81ddb06c2287b9f92eb4c9e6"
+    },
+    "outputs/paper/cohort/run_20261220T004226Z_q07_critic_off.json": {
+      "bytes": 73114,
+      "role": "cohort transcript 20261220T004226Z_q07_critic_off",
+      "sha256": "2f98ebbf7904482a0f1536fdd6a76d933667e139b2c5a0e07ee2f7b27bd94785"
+    },
+    "outputs/paper/cohort/run_20261220T004332Z_q07_repair_off.json": {
+      "bytes": 82946,
+      "role": "cohort transcript 20261220T004332Z_q07_repair_off",
+      "sha256": "4cc8cf5ba38c37c2e4cd7bb08a0e58914f21e7433a64b0c822fcbb919bfa2e4d"
+    },
+    "outputs/paper/cohort/run_20261220T004426Z_q08_full.json": {
+      "bytes": 42463,
+      "role": "cohort transcript 20261220T004426Z_q08_full",
+      "sha256": "c03d82b38132186623d85022b24c1315f8d2d81116096c8309c9f6a2cf0ac4c5"
+    },
+    "outputs/paper/cohort/run_20261220T004501Z_q08_critic_off.json": {
+      "bytes": 39962,
+      "role": "cohort transcript 20261220T004501Z_q08_critic_off",
+      "sha256": "f9d55f825ddd7817dd0b2bc838534234df4b9f7ed8e3ca1849a96709170903d0"
+    },
+    "outputs/paper/cohort/run_20261220T004533Z_q08_repair_off.json": {
+      "bytes": 73228,
+      "role": "cohort transcript 20261220T004533Z_q08_repair_off",
+      "sha256": "c64ff9216fcc936f9565746a48f2d8650dbee5fb81fc314e8e923034e6cdad01"
+    },
+    "outputs/paper/cohort/run_20261220T004701Z_q09_full.json": {
+      "bytes": 66291,
+      "role": "cohort transcript 20261220T004701Z_q09_full",
+      "sha256": "f2f6959abc5c7df879385792b77d05e72bc8bea129b3675daaddb3b25f702ea8"
+    },
+    "outputs/paper/cohort/run_20261220T004729Z_q09_critic_off.json": {
+      "bytes": 79455,
+      "role": "cohort transcript 20261220T004729Z_q09_critic_off",
+      "sha256": "dd82bfbe767d5521cd39bdb16b41deccb25b73ddb986570f2ce9b7214dc1495d"
+    },
+    "outputs/paper/cohort/run_20261220T004800Z_q09_repair_off.json": {
+      "bytes": 56073,
+      "role": "cohort transcript 20261220T004800Z_q09_repair_off",
+      "sha256": "6a5d238963c5ca4efccd660dd2b50c06705480b2f8ffc385b71b1e11de375b5c"
+    },
+    "outputs/paper/cohort/run_20261220T004837Z_q10_full.json": {
+      "bytes": 84981,
+      "role": "cohort transcript 20261220T004837Z_q10_full",
+      "sha256": "ac55c35d4b16c81fb6c92d68a880db83838d25a6c4b6956b1633a860e3016ec7"
+    },
+    "outputs/paper/cohort/run_20261220T004944Z_q10_critic_off.json": {
+      "bytes": 84920,
+      "role": "cohort transcript 20261220T004944Z_q10_critic_off",
+      "sha256": "4217c9ba47a74573e6f9d7c6eee89408be543528ce269536c243ef50902e8f2e"
+    },
+    "outputs/paper/cohort/run_20261220T005055Z_q10_repair_off.json": {
+      "bytes": 84445,
+      "role": "cohort transcript 20261220T005055Z_q10_repair_off",
+      "sha256": "a4ee733f51169c6d4c57ebfa4e75b221aab6a9025eab2ed19e2d797bd6c4b8ac"
+    },
+    "outputs/paper/cohort/run_20261220T005142Z_q11_full.json": {
+      "bytes": 79425,
+      "role": "cohort transcript 20261220T005142Z_q11_full",
+      "sha256": "33553837c64daab4a9819eaff0cb32b6ac083615fc767a972efb893bbe0fb072"
+    },
+    "outputs/paper/cohort/run_20261220T005259Z_q11_critic_off.json": {
+      "bytes": 71893,
+      "role": "cohort transcript 20261220T005259Z_q11_critic_off",
+      "sha256": "79c9b61ee89ad7b76c760793ee6082151ed0adbdca9aca334f8b23f79b53c1ff"
+    },
+    "outputs/paper/cohort/run_20261220T005403Z_q11_repair_off.json": {
+      "bytes": 89758,
+      "role": "cohort transcript 20261220T005403Z_q11_repair_off",
+      "sha256": "7fae198f9051e7604508b3093f24401cc6684ce412a754a9868956aba2223035"
+    },
+    "outputs/paper/cohort/run_20261220T005533Z_q12_full.json": {
+      "bytes": 61317,
+      "role": "cohort transcript 20261220T005533Z_q12_full",
+      "sha256": "9ea0d90e3221db154f646d4c8178c7c901895cd77bec859f7199f18becc851ad"
+    },
+    "outputs/paper/cohort/run_20261220T005615Z_q12_critic_off.json": {
+      "bytes": 75589,
+      "role": "cohort transcript 20261220T005615Z_q12_critic_off",
+      "sha256": "2d90bde2a4102cdf7bf945a9021f0ebf0a4189db19ac25f061a7a29383647010"
+    },
+    "outputs/paper/cohort/run_20261220T005712Z_q12_repair_off.json": {
+      "bytes": 68154,
+      "role": "cohort transcript 20261220T005712Z_q12_repair_off",
+      "sha256": "19afaa6c4112f01de70a68fc73ef6186bbbadc5a4ae939e7ad3ea6bfab45ffcb"
+    },
+    "outputs/paper/cohort/run_20261220T005807Z_q13_full.json": {
+      "bytes": 141123,
+      "role": "cohort transcript 20261220T005807Z_q13_full",
+      "sha256": "0710356ae55c663484486b5255d146f01d5e46be3698c951b8b570aac096ceed"
+    },
+    "outputs/paper/cohort/run_20261220T005925Z_q13_critic_off.json": {
+      "bytes": 125541,
+      "role": "cohort transcript 20261220T005925Z_q13_critic_off",
+      "sha256": "f4e4153cecbbcaf408fefd207d69013e7a9c634899273adabd1e84bada2ba878"
+    },
+    "outputs/paper/cohort/run_20261220T010033Z_q13_repair_off.json": {
+      "bytes": 153967,
+      "role": "cohort transcript 20261220T010033Z_q13_repair_off",
+      "sha256": "b305a243ee02cbf60e591b13e13aa86a7d6ef2071ee4025eaca67764354b39b2"
+    },
+    "outputs/paper/cohort/run_20261220T010237Z_q14_full.json": {
+      "bytes": 302535,
+      "role": "cohort transcript 20261220T010237Z_q14_full",
+      "sha256": "5e39a15471fa6b350831a95137bc8f68777a12a9645a308041af4e802e34b2c5"
+    },
+    "outputs/paper/cohort/run_20261220T010946Z_q14_critic_off.json": {
+      "bytes": 189932,
+      "role": "cohort transcript 20261220T010946Z_q14_critic_off",
+      "sha256": "3363f00047fd55bf6f0818b8c75c935a32d4c3828d6c00e3f1b6dec4001ae4d6"
+    },
+    "outputs/paper/cohort/run_20261220T011316Z_q14_repair_off.json": {
+      "bytes": 237445,
+      "role": "cohort transcript 20261220T011316Z_q14_repair_off",
+      "sha256": "aae511eb94f18b71173601d06afbc28c74b19e1f72d390570f630c967cbdbe80"
+    },
+    "outputs/paper/cohort/run_20261220T011552Z_q15_full.json": {
+      "bytes": 225414,
+      "role": "cohort transcript 20261220T011552Z_q15_full",
+      "sha256": "0937aa8ee52af6e0b03d487d423d1fe1193d0b7c1899ff097a469470053ee2eb"
+    },
+    "outputs/paper/cohort/run_20261220T011929Z_q15_critic_off.json": {
+      "bytes": 192457,
+      "role": "cohort transcript 20261220T011929Z_q15_critic_off",
+      "sha256": "5aeb4b9b342e75ea269a6944fa007e9969017fdb23b89c75c0081bfdd81e2a96"
+    },
+    "outputs/paper/cohort/run_20261220T012153Z_q15_repair_off.json": {
+      "bytes": 236039,
+      "role": "cohort transcript 20261220T012153Z_q15_repair_off",
+      "sha256": "f950f2100dbfa3c525cf33ce7a7588f574b4ffaf19654ef2ede51628a5ca3f12"
+    },
+    "outputs/paper/cohort/run_20261220T012415Z_q16_full.json": {
+      "bytes": 194174,
+      "role": "cohort transcript 20261220T012415Z_q16_full",
+      "sha256": "97b974df2a5aca1ed987fb66f4dda77b0abc5213636aeef987b38717e9f1a0f1"
+    },
+    "outputs/paper/cohort/run_20261220T012637Z_q16_critic_off.json": {
+      "bytes": 212681,
+      "role": "cohort transcript 20261220T012637Z_q16_critic_off",
+      "sha256": "2f6ce7ce2e1b4e6e35a4e8d48c78a9aaf8493cb44f74f3ccdadc8b0dc2c59af4"
+    },
+    "outputs/paper/cohort/run_20261220T013014Z_q16_repair_off.json": {
+      "bytes": 165486,
+      "role": "cohort transcript 20261220T013014Z_q16_repair_off",
+      "sha256": "1cc690ae68168249ba3ce7751d1ebe6df367a20dd16cc6504211bbd49154ae39"
+    },
+    "outputs/paper/cohort/run_20261220T013226Z_q17_full.json": {
+      "bytes": 253676,
+      "role": "cohort transcript 20261220T013226Z_q17_full",
+      "sha256": "ff8ec8eb6b534612f9b815a893830669f5f77544e89a3b3fcee318e3b8cb3733"
+    },
+    "outputs/paper/cohort/run_20261220T013603Z_q17_critic_off.json": {
+      "bytes": 242494,
+      "role": "cohort transcript 20261220T013603Z_q17_critic_off",
+      "sha256": "0bffdfc8fc96ae2cf52436df88a5418b9fac1d94a63f33bdb7347a4070303be0"
+    },
+    "outputs/paper/cohort/run_20261220T013821Z_q17_repair_off.json": {
+      "bytes": 246782,
+      "role": "cohort transcript 20261220T013821Z_q17_repair_off",
+      "sha256": "532d17d7c6690368f3826c77949f9d65eb832744475099af64df7eb5b5e67234"
+    },
+    "outputs/paper/cohort/run_20261220T014206Z_q18_full.json": {
+      "bytes": 180274,
+      "role": "cohort transcript 20261220T014206Z_q18_full",
+      "sha256": "32fc0b5547decdf74b8620ad0a800f80fa37248c27f06037606b575d7b5037f3"
+    },
+    "outputs/paper/cohort/run_20261220T014452Z_q18_critic_off.json": {
+      "bytes": 139442,
+      "role": "cohort transcript 20261220T014452Z_q18_critic_off",
+      "sha256": "ec8f654269169df08ebcd60d0a13de5bbd836a84340c9a2a0bbb190339042122"
+    },
+    "outputs/paper/cohort/run_20261220T014627Z_q18_repair_off.json": {
+      "bytes": 130997,
+      "role": "cohort transcript 20261220T014627Z_q18_repair_off",
+      "sha256": "f0dc23edd3e3ed0754f7e5490c0a673d105748b4e73bec2fc9e791fc60cd04f2"
+    },
+    "outputs/paper/cohort/run_20261220T014806Z_q20_full.json": {
+      "bytes": 164587,
+      "role": "cohort transcript 20261220T014806Z_q20_full",
+      "sha256": "cc17392bfcfeb2083bb33f42871d13639a8740a7a519db0abd1855f1c63e4dea"
+    },
+    "outputs/paper/cohort/run_20261220T015048Z_q20_critic_off.json": {
+      "bytes": 114347,
+      "role": "cohort transcript 20261220T015048Z_q20_critic_off",
+      "sha256": "5cdd9d55d1c1b212f22a51dc2713669c38343e16f5c72128f1d4a37311b6b3f6"
+    },
+    "outputs/paper/cohort/run_20261220T015337Z_q20_repair_off.json": {
+      "bytes": 173548,
+      "role": "cohort transcript 20261220T015337Z_q20_repair_off",
+      "sha256": "7e7e7052e1aec875f947a896ab14fadc637edf3e38279d4731e0a1fd4ae83ec4"
+    },
+    "outputs/paper/cohort/run_20261220T015622Z_q21_full.json": {
+      "bytes": 109368,
+      "role": "cohort transcript 20261220T015622Z_q21_full",
+      "sha256": "d9189cfd761af96742b70d4710d0b0964cac56955e005ef316a437c80788d252"
+    },
+    "outputs/paper/cohort/run_20261220T015738Z_q21_critic_off.json": {
+      "bytes": 99365,
+      "role": "cohort transcript 20261220T015738Z_q21_critic_off",
+      "sha256": "d56919b7708f4ea7682f6fa2e6bddda6428cbd6a0f69a6b062ccd08f1b0f41b1"
+    },
+    "outputs/paper/cohort/run_20261220T015850Z_q21_repair_off.json": {
+      "bytes": 154876,
+      "role": "cohort transcript 20261220T015850Z_q21_repair_off",
+      "sha256": "f0d6d673643533a7b74ca6f3601d27af69f16e7076002861357d246a1a31df65"
+    },
+    "outputs/paper/cohort/run_20261220T020106Z_q22_full.json": {
+      "bytes": 70365,
+      "role": "cohort transcript 20261220T020106Z_q22_full",
+      "sha256": "112868d9c945f9032fd3a0e58bea3e53c7a04e470543f38b62729071f87a1c24"
+    },
+    "outputs/paper/cohort/run_20261220T020156Z_q22_critic_off.json": {
+      "bytes": 67763,
+      "role": "cohort transcript 20261220T020156Z_q22_critic_off",
+      "sha256": "83ab30e78843de93b17f83db1bbb7f6d7c0e4bd4f9b91120f4668d67d08db95f"
+    },
+    "outputs/paper/cohort/run_20261220T020248Z_q22_repair_off.json": {
+      "bytes": 91744,
+      "role": "cohort transcript 20261220T020248Z_q22_repair_off",
+      "sha256": "13b0d9840295d783927c9d7f77119563521cb4e7842d392c179c0a44ac18b82e"
+    },
+    "outputs/paper/cohort/run_20261220T020423Z_q23_full.json": {
+      "bytes": 95939,
+      "role": "cohort transcript 20261220T020423Z_q23_full",
+      "sha256": "bf837ce522975dbf09621451b8b08d0ed8ffb205f118abf0ba41dab88fad53e3"
+    },
+    "outputs/paper/cohort/run_20261220T020614Z_q23_critic_off.json": {
+      "bytes": 94384,
+      "role": "cohort transcript 20261220T020614Z_q23_critic_off",
+      "sha256": "4a6766e1d56089f9665386ae495abaa377d218bfb710a7dfab4d74e47c51100b"
+    },
+    "outputs/paper/cohort/run_20261220T020800Z_q23_repair_off.json": {
+      "bytes": 106157,
+      "role": "cohort transcript 20261220T020800Z_q23_repair_off",
+      "sha256": "55caa43d310cb3c68c12305a5d4ca489481437c8bffea592a0b1e74e02304a7d"
+    },
+    "outputs/paper/cohort/run_20261220T020932Z_q24_full.json": {
+      "bytes": 129145,
+      "role": "cohort transcript 20261220T020932Z_q24_full",
+      "sha256": "0db0c1fd60c7c9e66175a331de871f5d167808efca01ffaab32505090efe72cd"
+    },
+    "outputs/paper/cohort/run_20261220T021218Z_q24_critic_off.json": {
+      "bytes": 124986,
+      "role": "cohort transcript 20261220T021218Z_q24_critic_off",
+      "sha256": "ff252ef27e4fb2c088e098ceeba83c7692311d74418e10da537f722949987c0b"
+    },
+    "outputs/paper/cohort/run_20261220T021459Z_q24_repair_off.json": {
+      "bytes": 119343,
+      "role": "cohort transcript 20261220T021459Z_q24_repair_off",
+      "sha256": "b8d90ea53ab4e6992375a5a04bdff76adf9f8a6cab048c333a0ff1a6ad53cbf6"
+    },
+    "outputs/paper/cohort/run_20261220T021812Z_q25_full.json": {
+      "bytes": 90940,
+      "role": "cohort transcript 20261220T021812Z_q25_full",
+      "sha256": "a3cf44cbe1fff11be0c1cffc8668496591377242cc1613a14676ec96219a0dfa"
+    },
+    "outputs/paper/cohort/run_20261220T022056Z_q25_critic_off.json": {
+      "bytes": 108364,
+      "role": "cohort transcript 20261220T022056Z_q25_critic_off",
+      "sha256": "047fca0f3efa29894f4027229dbd52e792e07044bb12fb9b4f13ea0f5f156d80"
+    },
+    "outputs/paper/cohort/run_20261220T022338Z_q25_repair_off.json": {
+      "bytes": 91699,
+      "role": "cohort transcript 20261220T022338Z_q25_repair_off",
+      "sha256": "531b6816bafd2aaf5ce7e145b55f594700624965f1a045f5443de7a79fbca62c"
     },
     "outputs/paper/tradeoff.csv": {
       "bytes": 1982,
@@ -2234,6 +3201,11 @@
       "bytes": 13186,
       "role": "configuration constant source: contracts",
       "sha256": "d2c9cb41cb764e95198d35de1781a3092b197ac182a62c70d2ecc305cd7e7e2e"
+    },
+    "src/critic.py": {
+      "bytes": 111183,
+      "role": "the declared critic the cohort measures re-run",
+      "sha256": "5abc7b359d684d584ac4a314f814b3a27a09ce1e6ba76cb29d8aa688283b3eb4"
     },
     "src/experiments/report.py": {
       "bytes": 213217,
