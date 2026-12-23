@@ -2,10 +2,6 @@
 
 This repository is an LLM agent that retrieves public geospatial data, writes and repairs its own spatial analysis code, and ranks census tracts by hurricane storm-surge risk under a weighting the user chooses. A critic traces the numbers in each answer back to logged tool results, and the same code ran on a second county after one county-neutral acquisition repair.
 
-## Phase 1 version
-
-The version submitted for Phase 1 review is tagged `phase1-submitted` (commit `4fc8bd7`). Later commits respond to the reviews. Run `git checkout phase1-submitted` to see the reviewed version.
-
 ## Reproducibility
 
 This repository implements an autonomous GeoAI risk analyst for the OASIS @ ACM SIGSPATIAL 2026 Student Challenge, Track A: Disaster Resilience and Vulnerability Analysis.
